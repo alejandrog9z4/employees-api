@@ -1,0 +1,152 @@
+opencollection: 1.0.0
+info:
+  name: employee-api
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ''
+      port: ''
+      auth:
+        username: ''
+        password: ''
+      bypassProxy: ''
+items:
+  - info:
+      name: find by id
+      type: http
+      seq: 1
+    http:
+      method: GET
+      url: http://localhost:8080/employees/10
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+  - info:
+      name: find all
+      type: http
+      seq: 2
+    http:
+      method: GET
+      url: http://localhost:8080/employees
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+  - info:
+      name: 'create one '
+      type: http
+      seq: 3
+    http:
+      method: POST
+      url: http://localhost:8080/employees
+      body:
+        type: json
+        data: |2
+
+            {
+              "firstName": "Alejandro",
+              "middleName": "",
+              "lastName": "Gudino",
+              "secondLastName": "Perez",
+              "age": 32,
+              "sex": "MALE",
+              "birthDate": "16-01-1994",
+              "position": "Backend Developer",
+              "active": true
+            }
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+  - info:
+      name: create in batch
+      type: http
+      seq: 4
+    http:
+      method: POST
+      url: http://localhost:8080/employees
+      body:
+        type: json
+        data: |2
+
+            {
+              "firstName": "Alejandro",
+              "middleName": "",
+              "lastName": "Gudino",
+              "secondLastName": "Perez",
+              "age": 32,
+              "sex": "MALE",
+              "birthDate": "16-01-1994",
+              "position": "Backend Developer",
+              "active": true
+            }
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+  - info:
+      name: delete employ
+      type: http
+      seq: 5
+    http:
+      method: DELETE
+      url: http://localhost:8080/employees/10
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+  - info:
+      name: search by name
+      type: http
+      seq: 6
+    http:
+      method: GET
+      url: http:localhost:8080/employees/search?name=Alejandro Gudino Zamora
+      params:
+        - name: name
+          value: Alejandro Gudino Zamora
+          type: query
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+  - info:
+      name: test
+      type: http
+      seq: 7
+    http:
+      method: get
+      url: http://localhost:8080/employees/search?name=alejandro%20gudino%20zamora
+      params:
+        - name: name
+          value: alejandro%20gudino%20zamora
+          type: query
+      auth: inherit
+    settings:
+      encodeUrl: false
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+bundled: true
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
+    exportedAt: '2026-05-09T00:12:59.861Z'
+    exportedUsing: Bruno

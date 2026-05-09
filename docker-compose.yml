@@ -1,0 +1,46 @@
+version: "3.8"
+
+services:
+  mysql-server:
+    image: mysql:8
+    container_name: mysql-employee
+    environment:
+      - MYSQL_ROOT_PASSWORD=rootemployee
+      - MYSQL_USER=employeetest
+      - MYSQL_PASSWORD=employee_test
+      - MYSQL_DATABASE=invex
+    ports:
+      - "3306:3306"
+    volumes:
+      - data-mysql-vol:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - invex-network
+
+  employee-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: employee-app
+    depends_on:
+      mysql-server:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      - DATASOURCE_URL=jdbc:mysql://mysql-server:3306/invex
+      - DATASOURCE_USERNAME=employeetest
+      - DATASOURCE_PASSWORD=employee_test
+    networks:
+      - invex-network
+
+volumes:
+  data-mysql-vol:
+
+networks:
+  invex-network:
+    driver: bridge
