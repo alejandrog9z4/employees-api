@@ -169,7 +169,7 @@ class EmployeeServiceImpTest {
 
     @Test
     void findEmployeeByName_shouldThrowNotFoundWhenNoMatches() {
-        when(employeeRepository.findByFullNameContainingIgnoreCase("nobody")).thenReturn(List.of());
+        when(employeeRepository.findByFullNameContainingIgnoreCase("%nobody%")).thenReturn(List.of());
         assertThrows(EmployeeCustomsExceptions.class, () -> service.findEmployeeByName("nobody"));
     }
 
@@ -177,7 +177,7 @@ class EmployeeServiceImpTest {
     void findEmployeeByName_shouldReturnMatches() {
         Employee employee = Employee.builder().id(7).firstName("Juan").lastName("Perez").secondLastName("Quintero").active(true).build();
         EmployeeResponseDto response = EmployeeResponseDto.builder().id(7).firstName("Juan").lastName("P").secondLastName("Q").sex(Sex.MALE).birthDate(LocalDate.of(1990, 1, 1)).position("x").active(true).build();
-        when(employeeRepository.findByFullNameContainingIgnoreCase("juan")).thenReturn(List.of(employee));
+        when(employeeRepository.findByFullNameContainingIgnoreCase("%juan%")).thenReturn(List.of(employee));
         when(mapper.toResponse(employee)).thenReturn(response);
 
         List<EmployeeResponseDto> result = service.findEmployeeByName("juan");
@@ -190,7 +190,7 @@ class EmployeeServiceImpTest {
     void findEmployeeByName_shouldSplitTermsAndMatchInOrder() {
         Employee employee = Employee.builder().id(8).firstName("Alejandro").middleName("Ivan").lastName("Agudino").secondLastName("Zamora").active(true).build();
         EmployeeResponseDto response = EmployeeResponseDto.builder().id(8).firstName("Alejandro").lastName("Agudino").secondLastName("Zamora").sex(Sex.MALE).birthDate(LocalDate.of(1990, 1, 1)).position("x").active(true).build();
-        when(employeeRepository.findByFullNameContainingIgnoreCase("alejandro%agudino%zamora")).thenReturn(List.of(employee));
+        when(employeeRepository.findByFullNameContainingIgnoreCase("%alejandro%agudino%zamora%")).thenReturn(List.of(employee));
         when(mapper.toResponse(employee)).thenReturn(response);
 
         List<EmployeeResponseDto> result = service.findEmployeeByName("Alejandro Agudino Zamora");
