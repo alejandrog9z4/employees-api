@@ -93,6 +93,11 @@ OpenAPI JSON:
 
 - `http://localhost:8080/v3/api-docs`
 
+## Documentación y Colecciones
+
+- Documentación Swagger/OpenAPI exportada: `docs/`
+- Colección de Postman: `collection/`
+
 ### Generar archivo Swagger/OpenAPI
 
 Con la app corriendo en `localhost:8080`, ejecuta:
@@ -104,6 +109,22 @@ Con la app corriendo en `localhost:8080`, ejecuta:
 Salida generada:
 
 - `docs/openapi.json`
+
+## Evidencias
+
+![Evidencia 01](<src/main/resources/static/evidences/Screenshot 2026-05-08 at 2.57.19 p.m..png>)
+![Evidencia 02](<src/main/resources/static/evidences/Screenshot 2026-05-08 at 2.59.58 p.m..png>)
+![Evidencia 03](<src/main/resources/static/evidences/Screenshot 2026-05-08 at 3.00.11 p.m..png>)
+![Evidencia 04](<src/main/resources/static/evidences/Screenshot 2026-05-08 at 3.09.41 p.m..png>)
+![Evidencia 05](<src/main/resources/static/evidences/Screenshot 2026-05-08 at 3.11.17 p.m..png>)
+![Evidencia 06](<src/main/resources/static/evidences/Screenshot 2026-05-08 at 3.16.15 p.m..png>)
+![Evidencia 07](<src/main/resources/static/evidences/Screenshot 2026-05-08 at 3.16.23 p.m..png>)
+![Evidencia 08](<src/main/resources/static/evidences/Screenshot 2026-05-08 at 3.16.42 p.m..png>)
+![Evidencia 09](<src/main/resources/static/evidences/Screenshot 2026-05-08 at 3.16.54 p.m..png>)
+![Evidencia 10](<src/main/resources/static/evidences/Screenshot 2026-05-08 at 3.23.57 p.m..png>)
+![Evidencia 11](<src/main/resources/static/evidences/Screenshot 2026-05-08 at 5.35.25 p.m..png>)
+![Evidencia 12](<src/main/resources/static/evidences/Screenshot 2026-05-08 at 6.12.29 p.m..png>)
+![Evidencia 13](<src/main/resources/static/evidences/Screenshot 2026-05-08 at 6.12.42 p.m..png>)
 
 ## Endpoints de Actuator
 
